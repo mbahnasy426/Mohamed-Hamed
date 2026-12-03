@@ -1,15 +1,15 @@
 # Module 1 — Introduction and Local-First Foundations
 
-## Learning Goals
+## Learning Goals — What I Want to Learn
 
-In this module, I wanted to learn:
+- Understand how this course works and how we will be assessed through our GitHub portfolio. — Evidence: [Task 1](#task-1)
+- Learn how to create and organize my personal GitHub portfolio and use `.gitignore`. — Evidence: [Task 2](#task-2)
+- Learn how to install and use tools like Python, SQLite, DuckDB, Datasette, and uv. — Evidence: [Task 3](#task-3) and [Task 4](#task-4)
+- Understand the difference between an embedded database and a client/server database. — Evidence: [Database Comparison](#database-comparison) (Partially achieved)
+- Learn how to store information in SQLite and use Python to get information from it. — Evidence: [Task 5](#task-5) and [Task 6](#task-6)
+- Learn how to use AI to help me write SQL queries and why we should always check if the answers are correct. — Evidence: [Task 7](#task-7)
 
-- How this course works and how we will be assessed through our GitHub portfolio.
-- How to create and organize my personal GitHub portfolio and use `.gitignore`.
-- How to install and use tools like Python, SQLite, DuckDB, Datasette, and uv.
-- Understand the difference between an embedded database and a client/server database.
-- How to store information in SQLite and use Python to get information from it.
-- How to use AI to help me write SQL queries and why we should always check if the answers are correct.
+My main goal was to understand the basics of databases and learn how to use the different tools.
 
 My main goal was to understand the basics of databases and learn how to use the different tools.
 
