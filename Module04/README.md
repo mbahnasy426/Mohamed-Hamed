@@ -25,7 +25,7 @@
 
 ## Run it in VS Code
 
-Open the root of **Adam.Salman-Portfolio** in VS Code, then use its terminal:
+Open the root of **Mohamed.Hamed-Portfolio** in VS Code, then use its terminal:
 
 ```powershell
 git pull --ff-only origin main
@@ -68,6 +68,6 @@ SET value = excluded.value, interval_s = excluded.interval_s;
 
 ## What remains manual?
 
-**Pod Task B** (sharing observations with another pod) is a real discussion and cannot be completed by a script. Record it in [integrity-notes.md](integrity-notes.md) after it happens. Also run the command above in your local VS Code and keep the generated output; the committed example [results.txt](results.txt) was verified in a separate execution environment, **not** on Adam's computer.
+**Pod Task B** (sharing observations with another pod) is a real discussion and cannot be completed by a script. Record it in [integrity-notes.md](integrity-notes.md) after it happens. Also run the command above in your local VS Code and keep the generated output; the committed example [results.txt](results.txt) was verified in a separate execution environment, **not** on Mohamed Hamed's computer.
 
 [Main portfolio](../README.md) · [Reflection 04](../Reflections/ref04.md)
