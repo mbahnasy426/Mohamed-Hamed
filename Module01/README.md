@@ -2,7 +2,6 @@
 
 ## Learning Goals — What I Want to Learn
 
-- Understand how this course works and how we will be assessed through our GitHub portfolio. — Evidence: [Task 1](#task-1)
 - Learn how to create and organize my personal GitHub portfolio and use `.gitignore`. — Evidence: [Task 2](#task-2)
 - Learn how to install and use tools like Python, SQLite, DuckDB, Datasette, and uv. — Evidence: [Task 3](#task-3) and [Task 4](#task-4)
 - Understand the difference between an embedded database and a client/server database. — Evidence: [Database Comparison](#database-comparison) (Partially achieved)
