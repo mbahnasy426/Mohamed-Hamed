@@ -46,7 +46,7 @@ Evidence: [Algebra Notes](algebra.md).
 
 The purpose of this task is to share knowledge, compare findings and discuss different approaches with another pod.
 
-Status: Not yet completed.
+
 
 ### Task 1
 
