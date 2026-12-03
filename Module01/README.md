@@ -57,7 +57,6 @@ We were helping each other during the tasks and discussing the problems we faced
 
 We learned how the course works, how we will be assessed, and how to document our progress through our GitHub portfolios.
 
-Evidence: [Course Syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md)
 
 ### Task 2
 
