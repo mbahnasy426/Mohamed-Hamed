@@ -2,17 +2,17 @@
 
 **Focus:** inspect a broken maintenance database, reconstruct its intended ER model, prove defects using SQL, and describe a corrected executable contract.
 
-## Learning goals and evidence
+## Learning Goals — What I Want to Learn
 
-| Learning goal | Evidence |
-|---|---|
-| Reconstruct entities, keys, relationships and cardinality | [ER audit with Mermaid diagram](er-audit.md) |
-| Distinguish 1:1, 1:n and m:n and draw examples | [Four ER sketches and SQL proof](er-examples.md) |
-| Find defects using real queries, not guesses | [SQL for five defects](defect-queries.sql) and [recorded results](er-audit.md) |
-| Explain natural vs surrogate keys | [ER audit — key choices](er-audit.md) |
-| Implement a code-first data contract | [Pydantic + SQLAlchemy contract](contract.py) |
-| Describe the missing business requirements | [Business rules](er-audit.md) |
-| Record sources, verification and learning | [Study log](study-log.md) and [Reflection 02](../Reflections/ref02.md) |
+- Understand entities, attributes, primary keys, relationships and cardinality in databases. — Evidence: [Task A](#task-a) and [Task 1](#task-1).
+- Understand the difference between 1:1, 1:n and m:n relationships and learn how to draw ER diagrams. — Evidence: [Task B](#task-b) and [Task 1](#task-1).
+- Learn how to identify database defects and invalid data using SQL queries. — Evidence: [Task 2](#task-2).
+- Understand the difference between natural keys and surrogate keys. — Evidence: [Task A](#task-a) and [Task 1](#task-1).
+- Learn how to implement a data contract using Pydantic and SQLAlchemy. — Evidence: [Task 3](#task-3).
+- Understand how to identify missing business requirements and improve an existing database structure. — Evidence: [Task 1](#task-1), [Task 2](#task-2) and [Task 3](#task-3).
+- Learn how to document my work, verify information and reflect on what I have learned. — Evidence: [Task A](#task-a) and [Reflection 02](#reflection-02).
+
+My main goal was to understand how databases are structured, how to identify problems in existing databases, and how to improve them using data contracts.
 
 ## Reproduce the legacy database and tests
 
