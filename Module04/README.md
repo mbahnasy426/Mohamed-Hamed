@@ -4,11 +4,13 @@
 
 ## Learning Goals — What I Want to Learn
 
-- Understand how data integrity helps keep databases accurate, consistent, and reliable.
-- Learn how to use `STRICT`, `CHECK`, `NOT NULL`, `UNIQUE`, and foreign key constraints to prevent invalid data.
-- Understand how `UPSERT` works and how to prevent duplicate records when importing data multiple times.
-- Learn how triggers work and how to use them to automatically generate alarms and record changes in a database.
-- Understand how database views, read-only connections, and file permissions help protect data from unwanted changes.
+## Learning Goals — What I Want to Learn
+
+- Understand how data integrity helps keep databases accurate, consistent, and reliable. — Evidence: [Task A](#task-a) and [Task 1](#task-1).
+- Learn how to use `STRICT`, `CHECK`, `NOT NULL`, `UNIQUE`, and foreign key constraints to prevent invalid data. — Evidence: [Task A](#task-a), [Task 1](#task-1) and [Task 2](#task-2).
+- Understand how `UPSERT` works and how to prevent duplicate records when importing data multiple times. — Evidence: [Task 2](#task-2).
+- Learn how triggers work and how to use them to automatically generate alarms and record changes in a database. — Evidence: [Task 3](#task-3) and [Task 5](#task-5).
+- Understand how database views, read-only connections, and file permissions help protect data from unwanted changes. — Evidence: [Task 4](#task-4).
 
 ## What is in this folder?
 
