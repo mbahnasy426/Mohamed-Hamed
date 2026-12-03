@@ -1,18 +1,15 @@
 # Module 03 — LLM-Assisted SQL & Query Profiling
 
-This module follows the [HSBI course instructions](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md), uses the **same warehouse schema and dataset** as [Mohamed Nassar's work](https://github.com/nassarrrrr/M.Nassar-HSBI-Database-Portofolio/tree/main/Module03), and is consistent with [Mohamed Hamed's Module 3 reflection](https://github.com/mbahnasy426/Mohamed-Hamed/blob/main/Reflections/ref03.md). Scripts and explanations are maintained in this portfolio; numerical timings should be measured on each machine.
+## Learning Goals — What I Want to Learn
 
-## Learning-goal evidence
+- Learn how to write advanced SQL queries using JOINs, GROUP BY, subqueries and window functions. — Evidence: [Task 1](#task-1) and [Task 5](#task-5).
+- Understand how query execution plans work and the difference between SCAN, SEARCH, COVERING indexes and temporary B-trees. — Evidence: [Task A](#task-a), [Task 1](#task-1) and [Task 2](#task-2).
+- Learn how indexes improve database performance and how to measure query execution times. — Evidence: [Task A](#task-a) and [Task 2](#task-2).
+- Understand how to use AI to generate SQL queries and verify their accuracy, performance and edge cases. — Evidence: [Task 1](#task-1) and [Task 2](#task-2).
+- Understand how SQL injection works and how to prevent it using bound parameters. — Evidence: [Task 3](#task-3).
+- Learn how to translate SQL queries into relational algebra using selection, projection, joins and grouping. — Evidence: [Task B](#task-b) and [Task 4](#task-4).
 
-| Goal | My evidence |
-| --- | --- |
-| Advanced DQL: joins, groups, subqueries and windows | [AI-assisted query](llm_query.sql), [optional rewrites](stretcher_queries.sql) |
-| Explain SCAN, SEARCH, COVERING, and temp B-trees | [Recorded query plans](results.txt), [study notes](sql-notes.md) |
-| Measure index effects with medians and negative tests | [Benchmark code](bench.py), [results](results.txt) |
-| Check AI-generated SQL for accuracy, performance and edge cases | [Runner assertions](run_module3.py), [correctness notes](sql-notes.md) |
-| Demonstrate SQL injection and the safe fix | [Injection demonstration](injection_demo.py), [results](results.txt) |
-| Translate SQL into relational algebra | [Algebra notes](algebra.md) |
-
+My main goal was to improve my SQL skills, understand how database queries can be optimized, and learn how to use AI safely and effectively when working with databases.
 ## Completed in the reproducible scripts
 
 - **Pod study Task A:** predict and inspect scans/searches on the Module02 sample, with and without an index.
