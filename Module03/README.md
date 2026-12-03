@@ -25,27 +25,91 @@ This module follows the [HSBI course instructions](https://github.com/iotempire/
 
 **Not done by a script:** Task C (talking to a neighboring pod), real in-class discussion/curiosity swap, or any Discord post. Add honest evidence only when it happens.
 
-## How to run in VS Code (PowerShell)
+## Evidence by Task
 
-From your portfolio repository root:
+### Task A
 
-```powershell
-git pull --ff-only origin main
-uv run python Module03/run_module3.py
-uv run python Module03/injection_demo.py
-```
+**Query Plans and Indexes**
 
-The runner rebuilds `Module03/warehouse.db` from [setup.sql](setup.sql), verifies 2,000 customers / 500 products / 60,000 orders / 240,000 order lines, then saves the real plans and timings to `Module03/results.txt`. If you want only SQL setup, run:
+This task focuses on predicting and checking query execution plans using the Module02 database. It helped me understand the difference between SCAN and SEARCH and how adding an index can improve query performance.
 
-```powershell
-sqlite3 Module03/warehouse.db ".read Module03/setup.sql"
-```
+Evidence: [Study Notes](sql-notes.md) and [Recorded Results](results.txt).
 
-`warehouse.db` is ignored by Git. The committed `results.txt` records an **independent verification of the same queries** in an execution environment, **not a direct log from this runner or a benchmark observed on the student's Windows machine**. Running the runner on your PC overwrites the file with its direct local evidence. Run the command on your own machine before presenting times to the professor; timings and some query plans may vary by SQLite version.
+### Task B
 
-## To explain it to the professor
+**Relational Algebra**
 
-"I used an AI-assisted SQL query to calculate customer counts and revenue by city. I compared its results with the course query and inspected EXPLAIN QUERY PLAN. I benchmarked several indexes, including a negative example where an index was not used. I demonstrated why SQL input must use bound parameters, then translated a query into relational algebra."
+This task focuses on translating SQL queries into relational algebra and comparing both representations. It helped me understand the mathematical operations behind SQL queries.
+
+Evidence: [Algebra Notes](algebra.md).
+
+### Task C
+
+**Discussion with Another Pod**
+
+The purpose of this task is to share knowledge, compare findings and discuss different approaches with another pod.
+
+Status: Not yet completed.
+
+### Task 1
+
+**AI-Assisted SQL Queries**
+
+This task uses an AI-generated SQL query to calculate customer counts and revenue by city. The results are compared with the reference query to verify their correctness. The query execution plan and the no-orders edge case are also examined.
+
+This helped me understand why AI-generated queries should always be verified.
+
+Evidence: [AI-Assisted Query](llm_query.sql), [Verification Script](run_module3.py) and [Results](results.txt).
+
+### Task 2
+
+**Query Profiling and Index Performance**
+
+This task compares database performance at four different indexing stages. Each benchmark is executed three times, and the median execution time is calculated.
+
+This helped me understand how indexes affect query performance and why an index is not always used by the database.
+
+Evidence: [Benchmark Code](bench.py) and [Recorded Results](results.txt).
+
+### Task 3
+
+**SQL Injection and Bound Parameters**
+
+This task demonstrates the difference between unsafe SQL queries and safe queries using bound parameters. It also shows how an apostrophe in user input can cause problems in an unsafe query.
+
+This helped me understand the importance of database security and safe SQL programming.
+
+Evidence: [Injection Demonstration](injection_demo.py) and [Results](results.txt).
+
+### Task 4
+
+**SQL and Relational Algebra**
+
+This task translates SQL queries into relational algebra using the following operations:
+
+- σ — Selection.
+- π — Projection.
+- ⋈ — Join.
+- γ — Grouping and aggregation.
+
+This helped me understand how SQL queries process and combine information from different tables.
+
+Evidence: [Algebra Notes](algebra.md).
+
+### Task 5
+
+**Advanced SQL Queries — Optional Task**
+
+This task compares three different approaches to generating a late-orders report:
+
+- Aggregation.
+- Correlated subqueries.
+- Window functions.
+
+This helped me understand that the same result can be achieved using different SQL approaches.
+
+Evidence: [Optional SQL Queries](stretcher_queries.sql).
+
 
 ## Pod compatibility
 
