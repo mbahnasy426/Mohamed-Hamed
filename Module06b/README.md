@@ -1,12 +1,6 @@
 # Module 06a — The Analytical Engine (DuckDB)
 
-**Mohamed Hamed — HSBI Databases Portfolio**
-
-## Introduction
-
-In this module, the main idea was to learn about DuckDB and understand the difference between analytical and operational databases.
-
-This module is connected to Module 05, where we studied normalization and denormalization. Here, we use a larger amount of data to compare SQLite and DuckDB and understand which one is better for different situations.
+**Mohamed Hamed — HSBI Databases Portfolio*
 
 ## Learning Goals — What I Want to Learn
 
@@ -187,10 +181,3 @@ I also found it interesting that we can use two different databases in the same 
 
 SQLite is more suitable for daily operations, while DuckDB is more suitable for analysing large amounts of data and creating reports.
 
-## References
-
-- [Official Module 06a — DuckDB Analytical Engine](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md)
-- [Module 05](../Module05/)
-- Adam Salman — Task Pod reference.
-- [Mohamed Nassar — Module 06a](https://github.com/nassarrrrr/M.Nassar-HSBI-Database-Portofolio/tree/main/Module06a)
-- [Reflection 06a](../Reflections/ref06a.md)
