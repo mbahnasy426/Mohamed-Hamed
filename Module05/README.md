@@ -2,14 +2,6 @@
 
 **Mohamed Hamed — HSBI Databases Portfolio**
 
-## Introduction
-
-In this module, the main idea was to understand the difference between normalization and denormalization and how different database structures affect performance, storage and data integrity.
-
-This module is connected to the previous modules, where we studied database relationships, constraints, indexes and query performance.
-
-Since I missed the live session, I worked on the exercises independently to understand the concepts and reproduce the experiments.
-
 ## Learning Goals — What I Want to Learn
 
 - Understand the difference between normalization and denormalization in databases. — Evidence: [Task 1](#task-1) and [Task 3](#task-3).
