@@ -1,183 +1,220 @@
-# Module 06a — The Analytical Engine (DuckDB)
+# Module 05 — Normalization vs. Denormalization
 
 **Mohamed Hamed — HSBI Databases Portfolio**
 
 ## Introduction
 
-In this module, the main idea was to learn about DuckDB and understand the difference between analytical and operational databases.
+In this module, the main idea was to understand the difference between normalization and denormalization and how different database structures affect performance, storage and data integrity.
 
-This module is connected to Module 05, where we studied normalization and denormalization. Here, we use a larger amount of data to compare SQLite and DuckDB and understand which one is better for different situations.
+This module is connected to the previous modules, where we studied database relationships, constraints, indexes and query performance.
+
+Since I missed the live session, I worked on the exercises independently to understand the concepts and reproduce the experiments.
 
 ## Learning Goals — What I Want to Learn
 
-- Understand the difference between SQLite and DuckDB. — Evidence: [Task 1](#task-1), [Task 3](#task-3) and [Task 5](#task-5).
-- Learn how to convert data from SQLite to Parquet. — Evidence: [Task 2](#task-2).
-- Compare the performance of both databases. — Evidence: [Task 3](#task-3) and [Task 5](#task-5).
-- Understand how to read and compare execution plans. — Evidence: [Task 4](#task-4).
-- Learn when we should and should not use DuckDB. — Evidence: [Task 5](#task-5) and [Task 6](#task-6).
-- Understand how to keep analytical data updated. — Evidence: [Task 6](#task-6) and [Homework](#refreshing-the-data).
+- Understand the difference between normalization and denormalization in databases. — Evidence: [Task 1](#task-1) and [Task 3](#task-3).
+- Learn how to organize database tables using 1NF, 2NF and 3NF. — Evidence: [Task 1](#task-1) and [Task 3](#task-3).
+- Understand how normalization reduces data redundancy and prevents data anomalies. — Evidence: [Task 2](#task-2) and [Task 3](#task-3).
+- Learn how denormalization can improve query performance. — Evidence: [Task 4](#task-4).
+- Learn how to compare normalized and denormalized databases in terms of execution time and storage size. — Evidence: [Task 4](#task-4) and [Task 5](#task-5).
+- Understand how indexes affect query performance. — Evidence: [Task 5](#task-5).
+- Learn when to use normalization and when to use denormalization in real-world applications. — Evidence: [Task 6](#task-6).
 
-My main goal was to understand the difference between operational and analytical databases, compare their performance and learn when to use each database.
+My main goal was to understand how different database structures affect performance, storage and data integrity, and how to choose the most suitable structure for different applications.
 
 ## Evidence by Task
 
 ### Task 1
 
-**Preparing the Data**
+**See It — Understanding Normalization**
 
-In this part, we use the data from Module 05 and increase the number of records from 200,000 to 2,000,000.
+In this task, I studied the basic concepts of normalization, denormalization and functional dependencies.
 
-The reason for increasing the amount of data is to see the difference in performance when working with a large database.
+The three main normal forms are:
 
-The `prepare.py` file creates the historical database and exports the data into a CSV file.
+- **1NF:** Each column should contain atomic values, without multiple values stored together.
+- **2NF:** Every non-key attribute should depend on the entire primary key.
+- **3NF:** Non-key attributes should not depend on other non-key attributes.
 
-Evidence: [Preparing the Data](prepare.py).
+The task also includes two ER diagrams to compare different database structures.
+
+This helped me understand how database tables can be organized to reduce duplicated information.
+
+Evidence: [Normalization Notes](normalization-notes.md).
 
 ### Task 2
 
-**Converting to Parquet**
+**Break It — Data Anomalies**
 
-In this task, the main goal was to understand how Parquet works and why it is useful for analytical databases.
+In this task, the main goal was to understand the problems that can happen when a database is not properly normalized.
 
-Parquet stores data by columns instead of rows, which makes it useful when we only need specific columns from a large amount of data.
+The three main problems are:
 
-The `to_parquet.py` file converts the data to Parquet and checks that the number of rows and the total price are the same after the conversion.
+- **Insertion anomaly:** Difficulties adding new information without providing unrelated information.
+- **Update anomaly:** The same information must be updated in multiple places.
+- **Deletion anomaly:** Deleting one record can accidentally remove other important information.
 
-Evidence: [Converting to Parquet](to_parquet.py).
+The Python script demonstrates these problems using SQL statements.
+
+This helped me understand why storing the same information multiple times can cause problems with data integrity.
+
+Evidence: [Module 05 Runner](run_module5.py).
 
 ### Task 3
 
-**Comparing SQLite and DuckDB**
+**Build It — Creating a Normalized Database**
 
-In this task, we compare the performance of SQLite and DuckDB by running similar queries on the same data.
+In this task, the main goal was to build a normalized database and compare it with a denormalized reporting structure.
 
-The comparison includes:
+The database contains 200,000 records, which are used to study the differences between the two structures.
 
-- Dashboard queries.
-- Monthly reports.
-- Queries for a specific day.
-- Aggregation queries.
+The normalized database separates information into related tables, while the denormalized structure stores information together to simplify reporting queries.
 
-An important thing in this task is to make sure that both databases return the same results before comparing their execution times.
+The scripts also check the number of records and verify foreign key relationships.
 
-The experiment is repeated five times, and the median execution time is used to make the comparison more reliable.
+This helped me understand how normalization can reduce data redundancy and improve database consistency.
 
-Evidence: [Performance Comparison](race.py), [Results](results.txt) and [Metrics](metrics.json).
+Evidence: [Database Setup](setup.sql) and [Module 05 Runner](run_module5.py).
 
 ### Task 4
 
-**Execution Plans**
+**Race It — Comparing Query Performance**
 
-This part is connected to what we studied in Module 03 about query execution plans.
+In this task, we compare the performance of normalized and denormalized databases by running equivalent queries.
 
-SQLite uses `EXPLAIN QUERY PLAN`, while DuckDB uses `EXPLAIN ANALYZE`.
+The comparison includes:
 
-These commands help us understand how the database executes a query and how much work is needed to return the results.
+- Query execution time.
+- Query execution plans.
+- Aggregation results.
+- The effect of combining information from different tables.
 
-One important thing is that understanding the execution plan can help us understand why one query is faster than another.
+Five interleaved runs are performed for each approach to make the comparison more reliable.
 
-Evidence: [Execution Plans](plan.py) and [Results](results.txt).
+It is important to verify that both approaches return the same results before comparing their performance.
+
+This helped me understand why denormalized databases can sometimes be faster for reporting and analytical queries.
+
+Evidence: [Experimental Results](results.txt) and [Module 05 Runner](run_module5.py).
 
 ### Task 5
 
-**When Not to Use DuckDB**
+**Price It — Storage, Updates and Indexes**
 
-In this task, we compare SQLite and DuckDB when inserting 1,000 individual records and searching for specific records.
+In this task, the main goal was to compare the additional costs of normalization and denormalization.
 
-DuckDB is designed mainly for analytical queries and processing large amounts of data. However, this does not mean that it is better in every situation.
+The comparison includes:
 
-| SQLite | DuckDB |
-|---|---|
-| Operational databases | Analytical databases |
-| Frequent small transactions | Large analytical queries |
-| Individual record updates | Processing large datasets |
-| Indexed lookups | Aggregations and reports |
-| Row-based storage | Column-oriented processing |
+- Database storage size.
+- Update costs.
+- Index performance.
+- Query execution time.
 
-I would use SQLite for collecting and updating data regularly, while I would use DuckDB for analysing historical data and creating reports.
+The site update experiment compares updating one row in the normalized database with updating 4,000 rows in the denormalized structure.
 
-Evidence: [Boundary Tests](boundary.py) and [Results](results.txt).
+The `dbstat` tool is used to examine database storage requirements.
+
+The experiment also compares query performance with and without the report index.
+
+This helped me understand that improving query performance can sometimes increase storage requirements and maintenance costs.
+
+Evidence: [Experimental Results](results.txt) and [Module 05 Runner](run_module5.py).
 
 ### Task 6
 
-**Database Decision**
+**Decide — Choosing the Right Database Structure**
 
-For this task, the main goal was to decide how we could use both databases together.
+In this task, the main goal was to decide when normalization or denormalization should be used.
 
-My choice would be to use SQLite as the main operational database and DuckDB for analysing the data.
+| Normalization | Denormalization |
+|---|---|
+| Reduces data redundancy | Can contain duplicated information |
+| Improves data consistency | Can simplify reporting queries |
+| Easier to maintain consistent updates | May require multiple updates |
+| Often requires more JOINs | Can reduce the number of JOINs |
+| Suitable for operational databases | Suitable for reporting and analytical workloads |
 
-Instead of running large reports directly on SQLite, we can create a Parquet copy of the data and use DuckDB to analyse it.
+I would use a normalized database for storing and regularly updating information. I would consider using a denormalized structure when faster reporting and analytical queries are important.
 
-However, we need to refresh the analytical copy regularly to make sure that the reports are not using old information.
+This helped me understand that neither approach is always better. The decision depends on the requirements of the application.
 
-Evidence: [Database Recommendation](memo.md).
+Evidence: [Decision Memo to Yasmin Kaya](memo.md).
 
-## Homework
+### Task 7
 
-### Parquet Compression
+**Harvest — Curiosity and Knowledge Sharing**
 
-The `compress.py` file compares two compression methods:
+In this task, the main goal was to reflect on the experiments, prepare questions and exchange knowledge with another pod.
 
-- Snappy
-- Zstandard (Zstd)
+Some questions I prepared are:
 
-The main goal is to understand how compression can reduce the file size while keeping the same information.
+- Is denormalization always faster than normalization?
+- How much additional storage does denormalization require?
+- Can indexes improve normalized database performance enough to avoid denormalization?
+- Can normalization and denormalization be used together in the same project?
 
-Evidence: [Compression Comparison](compress.py).
+This task helped me think about how database design decisions can affect real-world applications.
 
-### Refreshing the Data
+Evidence: [Normalization Notes](normalization-notes.md) and [Reflection 05](../Reflections/ref05.md).
 
-The `refresh.py` file demonstrates how we can update the analytical copy and check that the data is correct.
-
-This is important because the original SQLite database can change, and we need the analytical database to have updated information.
-
-Evidence: [Refreshing the Data](refresh.py).
+Status: Questions prepared. The actual discussion with another pod still needs to be completed.
 
 ## How to Run the Experiments
 
-From the main repository folder:
+From the root of my `Mohamed-Hamed` portfolio, run:
 
 ```powershell
 uv sync
-uv run python Module06a/run_module6a.py
-```
-
-If the Module 05 database is missing:
-
-```powershell
 uv run python Module05/run_module5.py
 ```
 
-The experimental results are stored in `results.txt` and `metrics.json` after running the experiments successfully.
+On the first run, the script creates `Module05/normalize.db` using `setup.sql`. Later runs reuse the database.
+
+If a clean rebuild is necessary, back up the existing database before running:
+
+```powershell
+uv run python Module05/run_module5.py --rebuild
+```
+
+The experimental results are saved in `results.txt`.
+
+The script checks:
+
+- Database row counts.
+- Foreign key relationships.
+- Matching query results.
+- Query execution times.
+- Storage requirements.
+- Update costs.
+- Index performance.
+
+The generated `normalize.db` file is ignored by Git because it can be recreated using the setup script.
+
+**Important:** The `normalize.db` file should be kept because it will be used again in Module 06a.
 
 ## Module Files
 
 | File | Description |
 |---|---|
-| [prepare.py](prepare.py) | Prepares the historical data |
-| [to_parquet.py](to_parquet.py) | Converts data to Parquet |
-| [race.py](race.py) | Compares database performance |
-| [plan.py](plan.py) | Compares execution plans |
-| [boundary.py](boundary.py) | Tests individual inserts and lookups |
-| [compress.py](compress.py) | Compares compression methods |
-| [refresh.py](refresh.py) | Updates the analytical data |
-| [memo.md](memo.md) | Database recommendation |
-| [duckdb-notes.md](duckdb-notes.md) | Module notes |
-| [results.txt](results.txt) | Experimental results |
-| [metrics.json](metrics.json) | Performance measurements |
-| [run_module6a.py](run_module6a.py) | Runs all the experiments |
+| [setup.sql](setup.sql) | Creates the normalized and denormalized database structures |
+| [run_module5.py](run_module5.py) | Runs the experiments and verifies the results |
+| [normalization-notes.md](normalization-notes.md) | Normalization concepts, ER diagrams and curiosity questions |
+| [results.txt](results.txt) | Experimental results and performance measurements |
+| [memo.md](memo.md) | Database recommendation and decision |
+| `normalize.db` | Generated database used for the experiments |
 
 ## My Takeaway
 
-The most important thing in this module is understanding the difference between operational and analytical databases.
+The most important thing I learned in this module was the difference between normalization and denormalization.
 
-Before choosing a database, we need to understand what kind of data we are working with and what we want to do with it.
+Before this module, I mainly focused on how to store information and retrieve it using SQL. Now I understand that the structure of a database can also have a significant effect on its performance and storage requirements.
 
-I also found it interesting that we can use two different databases in the same project, where each database has its own purpose.
+Normalization helps reduce duplicated information and makes it easier to maintain data consistency. Denormalization can make reporting queries faster, but it can also require more storage and additional work when updating information.
 
-SQLite is more suitable for daily operations, while DuckDB is more suitable for analysing large amounts of data and creating reports.
+I also learned that indexes can improve database performance and should be considered before deciding to denormalize a database.
 
+My main takeaway is that we should understand the requirements of an application before choosing its database structure.
 
-- Verify the performance measurements on my own laptop.
-- Compare and review the experimental results.
-- Complete any remaining Task Pod discussions.
+## Reflection 05
+
+[My Reflection 05](../Reflections/ref05.md)
