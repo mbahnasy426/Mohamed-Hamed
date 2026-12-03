@@ -1,6 +1,14 @@
 # Module 04 — Data Integrity, Constraints & Edge Triggers
 
-**MOhamedhamed · HSBI Databases Portfolio**
+**Mohamed Hamed · HSBI Databases Portfolio**
+
+## Learning Goals — What I Want to Learn
+
+- Understand how data integrity helps keep databases accurate, consistent, and reliable.
+- Learn how to use `STRICT`, `CHECK`, `NOT NULL`, `UNIQUE`, and foreign key constraints to prevent invalid data.
+- Understand how `UPSERT` works and how to prevent duplicate records when importing data multiple times.
+- Learn how triggers work and how to use them to automatically generate alarms and record changes in a database.
+- Understand how database views, read-only connections, and file permissions help protect data from unwanted changes.
 
 This module follows the [instructor's Module 4](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md) and uses the **same machine/sensor example** as [Mohamed Nassar's Module04](https://github.com/nassarrrrr/M.Nassar-HSBI-Database-Portofolio/tree/main/Module04). The scripts here are independently runnable; results are measured rather than copied from another student.
 
