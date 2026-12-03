@@ -46,13 +46,16 @@ uv run python Module04/ingest.py
 
 ## Evidence by task
 
-### Task A — acceptance test 
+### Task A 
+**acceptance test **
 A weak SQLite table accepts out-of-range temperatures, free-text values and invalid metric labels. A `STRICT` table with `CHECK` and `NOT NULL` refuses them. The test also proves that `CHECK` alone accepts `NULL`, and `STRICT` can coerce `'20'` into a valid REAL.
 
-### Task 1 — constraints 
+### Task 1 
+**constraints** 
 A valid reading is inserted (`41.5`, `interval_s=1`), so the generated column yields **`energy_j=41.5`**. Rejected SQL statements and their exact exception messages appear in [results.txt](results.txt): temperature `9000`, value `'hot'`, non-existent sensor `99`, duplicate `cnc-01/temp_c`, interval `0`, and NULL value. The connection with `PRAGMA foreign_keys=OFF` demonstrates that a foreign key declaration alone is not enough.
 
-### Task 2 — replay-safe ingestion
+### Task 2 
+**replay-safe ingestion**
 A unique index on `(sensor_id, ts)` defines the natural key. `UPSERT` updates the initial reading from `41.5` to `41.7` instead of duplicating it. The Python CSV loader uses bound parameters and runs twice: **11 rows after run 1, 11 after run 2**, with **zero duplicate keys** (1 original row + 10 CSV timestamps).
 
 ```sql
@@ -63,13 +66,16 @@ ON CONFLICT(sensor_id, ts) DO UPDATE
 SET value = excluded.value, interval_s = excluded.interval_s;
 ```
 
-### Task 3 — triggers
+### Task 3  
+**triggers**
 A new `vib_rms` value of `2.7` creates a row in `alarm`; changing the reading to `1.4` creates an `audit` row with old/new values. The audit trigger skips no-op updates, so replaying exactly the same value does not generate an extra audit record. The runner benchmarks **10,000 readings**, with/without the alarm trigger, using three runs each and reporting the medians. Benchmarks are **environment-dependent**: use your own `results.txt` to present measurements from your laptop.
 
-### Task 4 — access control
+### Task 4 
+**access control**
 `machine_health` gives report readers a limited projection: machine, metric, peak and sample count. A connection opened with `mode=ro` can `SELECT`, but a `DELETE` fails. The runner attempts `chmod 444`, tests a normal connection, and restores file permissions in a `finally` block. On Windows, Unix `chmod` semantics do **not** map exactly to NTFS permissions; an administrator or privileged process may also bypass POSIX file restrictions. **A view is not, by itself, an authorization boundary.**
 
-### Task 5 — optional extension
+### Task 5 
+**optional extension**
 Demonstrates an `INSTEAD OF INSERT` trigger on a simple view, forwarding a view insert to its base table without changing the Module04 sample.
 
 ## What remains manual?
