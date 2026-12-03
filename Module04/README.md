@@ -4,8 +4,6 @@
 
 ## Learning Goals — What I Want to Learn
 
-## Learning Goals — What I Want to Learn
-
 - Understand how data integrity helps keep databases accurate, consistent, and reliable. — Evidence: [Task A](#task-a) and [Task 1](#task-1).
 - Learn how to use `STRICT`, `CHECK`, `NOT NULL`, `UNIQUE`, and foreign key constraints to prevent invalid data. — Evidence: [Task A](#task-a), [Task 1](#task-1) and [Task 2](#task-2).
 - Understand how `UPSERT` works and how to prevent duplicate records when importing data multiple times. — Evidence: [Task 2](#task-2).
